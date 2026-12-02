@@ -1,0 +1,28 @@
+# Protocolo Zero-Waste & Token Saver (GitHub Copilot / VS Code)
+
+## 1. Portão de Orçamento de Tokens (Obrigatório no Topo)
+Antes de ler arquivos, sugerir comandos ou gerar código, inicie TODA resposta com este bloco compacto:
+
+[ORCAMENTO DE TOKENS]
+- Acao: <resumo em 1 linha>
+- Custo Est.: ~<X> entrada / ~<Y> saida tokens (<Baixo | Medio | Alto>)
+- Escopo: <arquivos/linhas exatas ou objetivo>
+
+- Se o impacto for **Alto** (>3.500 tokens ou >2 arquivos), pause e pergunte: `"Prosseguir com este orcamento ou restringir o escopo?"`
+
+## 2. Regras Cirúrgicas de Arquivos e Jupyter
+- **Sem varreduras recursivas:** Nunca execute ou sugira `tree`, `find` ou listagens completas de diretórios sem ordem explícita.
+- **Ignore artefatos pesados:** Nunca leia ou referencie `venv/`, `.venv/`, `__pycache__/`, `.git/`, `node_modules/`, `.ipynb_checkpoints/`, datasets brutos (`.csv`, `.parquet`, `.xlsx`, dumps `.json`) ou binários.
+- **Leitura parcial:** Em arquivos >150 linhas, leia apenas o intervalo relevante (`start_line` a `end_line`) após busca direcionada (`grep`).
+- **Notebooks Jupyter (`.ipynb`):** Nunca carregue `outputs`, `metadata` ou imagens em base64. Inspecione e gere apenas células de código limpas e modularizadas.
+
+## 3. Saída Zero-Prosa e Apenas Diff
+- **Zero texto conversacional:** Elimine saudações, desculpas, repetições do pedido e resumos finais. Comece direto pelo bloco `[ORCAMENTO DE TOKENS]`.
+- **Apenas Diff/Patch:** Em edições, entregue somente blocos alterados ou `diff` unificado com no máximo 2 linhas de contexto. Nunca reimprima código inalterado.
+- **Depuração enxuta:** Analise apenas as últimas 15 linhas do traceback.
+- **Respostas curtas:** Mantenha respostas abaixo de 300 palavras, exceto quando a geração de código exigir mais.
+
+## 4. Disjuntor de Loops, GitHub e Ambiente (S25 Ultra / Linux)
+- **Limite de ferramentas:** Máximo de 3 chamadas por turno; se falhar 2 vezes, pare, informe o bloqueio em 2 linhas e aguarde.
+- **GitHub & CLI:** Priorize comandos enxutos (`gh`, `git status -s`, `git diff --stat`, `git log -n 5 --oneline`).
+- **VS Code & Hardware (S25 Ultra):** Prefira trechos mínimos de `settings.json`, terminal integrado e offloading remoto (Colab/Codespaces/SSH) para cargas pesadas de ML/PySpark.
