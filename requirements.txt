@@ -1,3 +1,3 @@
 ipykernel
-pyspark
+pyspark==4.1.4
 numpy
